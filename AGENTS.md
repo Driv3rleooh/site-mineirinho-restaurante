@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Shared header/footer live in src/components/layout and wrap <Outlet /> in __root.tsx — one layout for all pages.
