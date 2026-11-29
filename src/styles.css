@@ -98,7 +98,7 @@
   --border: oklch(0.86 0.03 75);
   --input: oklch(0.86 0.03 75);
   --ring: oklch(0.52 0.075 115);
-  --espresso: oklch(0.22 0.03 48);
+  --espresso: oklch(0.39 0.045 52);
   --cream: oklch(0.96 0.02 85);
   --gold: oklch(0.76 0.09 78);
   --hero-overlay: linear-gradient(90deg, oklch(0.18 0.03 45 / 0.88) 0%, oklch(0.18 0.03 45 / 0.6) 50%, oklch(0.18 0.03 45 / 0.15) 100%);
@@ -198,3 +198,10 @@ html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .photo-placeholder .photo-real{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .65s ease}.photo-placeholder:hover .photo-real{transform:scale(1.035)}
+
+/* Ajuste de tonalidade: marrom claro, contemporâneo e menos pesado */
+.site-header { background: oklch(0.39 0.045 52 / 94%); }
+.site-footer { background: oklch(0.34 0.04 52); }
+.contact-section { background: oklch(0.43 0.045 52); }
+.map-card { background: radial-gradient(circle at 70% 20%, oklch(0.58 0.06 115 / 35%), transparent 28%), linear-gradient(135deg, oklch(0.48 0.04 115), oklch(0.43 0.045 52)); }
+.map-pattern { background-image: linear-gradient(35deg,transparent 48%,oklch(.98 .015 85 / 35%) 49%,transparent 50%),linear-gradient(125deg,transparent 48%,oklch(.98 .015 85 / 28%) 49%,transparent 50%); }
