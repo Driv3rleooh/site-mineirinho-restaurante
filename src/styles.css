@@ -205,3 +205,10 @@ html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
 .contact-section { background: oklch(0.43 0.045 52); }
 .map-card { background: radial-gradient(circle at 70% 20%, oklch(0.58 0.06 115 / 35%), transparent 28%), linear-gradient(135deg, oklch(0.48 0.04 115), oklch(0.43 0.045 52)); }
 .map-pattern { background-image: linear-gradient(35deg,transparent 48%,oklch(.98 .015 85 / 35%) 49%,transparent 50%),linear-gradient(125deg,transparent 48%,oklch(.98 .015 85 / 28%) 49%,transparent 50%); }
+
+.brand-lockup{flex-direction:row;align-items:center;gap:.8rem}
+.brand-logo{display:block;width:54px;height:54px;object-fit:contain;flex:none}
+.brand-copy{display:flex;flex-direction:column;line-height:1}
+.footer-brand{display:flex;align-items:center;gap:1rem}
+.footer-logo{width:76px;height:76px;object-fit:contain;flex:none}
+@media(max-width:640px){.brand-logo{width:46px;height:46px}.footer-logo{width:64px;height:64px}}
