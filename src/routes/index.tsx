@@ -1,54 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import heroImage from "../assets/hero-mineirinho.jpg";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Mineirinho Restaurante | Comida mineira em Pinhais - PR" },
-      { name: "description", content: "Culinária mineira autêntica, feita no fogão a lenha, num ambiente rústico e acolhedor em Pinhais - PR." },
-      { property: "og:title", content: "Mineirinho Restaurante" },
-      { property: "og:description", content: "Culinária mineira autêntica em Pinhais - PR." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
-
-function Index() {
-  return (
-    <section id="inicio" className="relative flex min-h-screen items-center overflow-hidden">
-      <img
-        src={heroImage}
-        alt="Mesa rústica com feijão tropeiro, pão de queijo e fogão a lenha ao fundo"
-        width={1920}
-        height={1088}
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      <div className="absolute inset-0 bg-hero-overlay" />
-      <div className="relative mx-auto w-full max-w-7xl px-6 pb-16 pt-32">
-        <div className="max-w-2xl text-cream">
-          <p className="flex items-center gap-3 text-xs uppercase tracking-[0.4em] text-gold">
-            <span className="h-px w-10 bg-gold" />
-            Pinhais · Paraná
-          </p>
-          <h1 className="mt-6 text-5xl font-bold leading-tight md:text-7xl">
-            O sabor de Minas, <em className="font-medium text-gold">feito com afeto</em>
-          </h1>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-cream/85">
-            Comida mineira de verdade, preparada no fogão a lenha e servida num ambiente rústico, acolhedor e sofisticado.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <a href="#cardapio" className="rounded-sm bg-accent px-8 py-4 text-sm uppercase tracking-widest text-accent-foreground shadow-warm transition-opacity hover:opacity-90">
-              Ver cardápio
-            </a>
-            <a href="#contato" className="rounded-sm border border-cream/60 px-8 py-4 text-sm uppercase tracking-widest text-cream transition-colors hover:bg-cream hover:text-espresso">
-              Como chegar
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const maps="https://maps.app.goo.gl/WkcLq6nUZJxRuLAz9";
+const gallery=[["fachada.jpg","Fachada do Mineirinho","main"],["buffet.jpg","Buffet","buffet"],["varanda.jpg","Varanda e área externa","varanda"],["happy-hour.jpg","Happy hour","happy"],["petiscos.jpg","Petiscos e porções","petiscos"]];
+const offers=[["Comida caseira","Sabores preparados para reunir as pessoas à mesa.","prato-caseiro.jpg"],["Buffet","Uma experiência saborosa para aproveitar uma boa refeição.","buffet.jpg"],["Petiscos e porções","Para compartilhar bons momentos e boas conversas.","petiscos.jpg"],["Happy hour","Um convite para desacelerar e aproveitar o encontro.","happy-hour.jpg"]];
+function Photo({file,label,kind=""}:{file:string;label:string;kind?:string}){return <div className={`photo-placeholder ${kind}`} data-photo-file={file} role="img" aria-label={label}><span className="photo-mark">✳</span><span className="photo-label">{label}</span><small>/public/images/mineirinho/{file}</small></div>}
+export const Route=createFileRoute("/")({head:()=>({meta:[{title:"Mineirinho Restaurante | Pinhais - PR"},{name:"description",content:"Conheça o Mineirinho Restaurante em Pinhais. Gastronomia, comida caseira, happy hour e ambiente acolhedor."},{property:"og:title",content:"Mineirinho Restaurante | Pinhais - PR"},{property:"og:description",content:"Sabores que acolhem. Experiências que ficam."},{property:"og:type",content:"website"}]}),component:Index});
+function Index(){return <main>
+<section id="inicio" className="mineirinho-hero"><div className="mx-auto max-w-7xl px-5 pb-14 pt-32 md:px-8 md:pt-36"><div className="hero-heading"><div><p className="section-kicker gold">Restaurante · Pinhais, Paraná</p><h1 className="hero-title">Sabores que acolhem.<br/><em>Experiências que ficam.</em></h1></div><div className="hero-invitation"><p>Tradição, boa gastronomia e momentos especiais em um ambiente acolhedor.</p><a href="#oferece" className="gold-link">Conheça o Mineirinho ↓</a></div></div><div className="photo-mosaic">{gallery.map(([file,label,kind])=><Photo key={file} file={file} label={label} kind={kind}/>)}</div><div className="hero-bottomline"><span>Boa comida · Bons encontros · Hospitalidade</span><a href={maps} target="_blank" rel="noreferrer">Venha nos visitar ↗</a></div></div></section>
+<section id="oferece" className="content-section"><div className="mx-auto max-w-7xl px-5 md:px-8"><div className="section-intro"><p className="section-kicker">O que a casa oferece</p><h2 className="section-title">Um convite para aproveitar o melhor da casa.</h2><p className="section-description">Gastronomia, descontração e um ambiente feito para compartilhar bons momentos.</p></div><div className="offers-grid">{offers.map(([title,description,file],i)=><article className="offer-card" key={title}><Photo file={file} label={title} kind="offer-photo"/><div className="offer-copy"><small>0{i+1}</small><h3>{title}</h3><p>{description}</p></div></article>)}</div><div className="experience-strip">{["Ambiente acolhedor","Música ao vivo","Espaço ao ar livre","Happy hour"].map((v,i)=><div key={v}><b>{["✳","♫","☼","◷"][i]}</b>{v}</div>)}</div></div></section>
+<section id="sobre" className="about-section"><div className="mx-auto grid max-w-7xl items-center gap-10 px-5 md:grid-cols-2 md:gap-16 md:px-8"><Photo file="ambiente-interno.jpg" label="Ambiente interno do Mineirinho" kind="about-photo"/><div><p className="section-kicker">Quem somos</p><h2 className="section-title">Um lugar para se sentir bem e viver bons momentos.</h2><p className="about-text">O Mineirinho é um espaço para quem aprecia boa comida, momentos especiais e um ambiente acolhedor. Com inspiração na culinária mineira, oferece uma experiência que reúne gastronomia, descontração e hospitalidade.</p><p className="about-text">Estamos em Pinhais, prontos para receber você, sua família e seus amigos.</p><a href={maps} target="_blank" rel="noreferrer" className="button-primary">Venha conhecer ↗</a></div></div></section>
+<section id="contato" className="contact-section"><div className="mx-auto grid max-w-7xl gap-12 px-5 md:grid-cols-2 md:items-center md:px-8"><div><p className="section-kicker gold">Sua próxima visita começa aqui</p><h2 className="contact-title">Vai ser um prazer receber você.</h2><p className="contact-intro">Venha conhecer o Mineirinho e aproveitar bons momentos com a gente.</p><div className="contact-details"><div><small>Endereço</small><a href={maps} target="_blank" rel="noreferrer">Rua Dezenove de Novembro, 110 - Centro<br/>Pinhais - PR · CEP 83323-260</a></div><div><small>Telefone</small><a href="tel:+554136683100">(41) 3668-3100</a></div></div><div className="contact-actions"><a href={maps} target="_blank" rel="noreferrer" className="button-primary">Como chegar ↗</a><a href="tel:+554136683100" className="button-outline">Ligar para o Mineirinho</a></div></div><a href={maps} target="_blank" rel="noreferrer" className="map-card" aria-label="Abrir localização do Mineirinho no Google Maps"><div className="map-pattern">✳</div><div><small>Estamos em</small><strong>Pinhais · Paraná</strong><span>Abrir no Google Maps ↗</span></div></a></div></section></main>}
