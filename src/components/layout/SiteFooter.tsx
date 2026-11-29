@@ -1,29 +1,3 @@
-import { Clock, MapPin, Phone } from "lucide-react";
-
-export function SiteFooter() {
-  return (
-    <footer id="contato" className="bg-espresso text-cream">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-3">
-        <div>
-          <p className="font-serif text-2xl font-bold">Mineirinho</p>
-          <p className="mt-1 text-xs uppercase tracking-[0.35em] text-gold">Restaurante</p>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/70">
-            O sabor de Minas Gerais servido com carinho, no coração de Pinhais.
-          </p>
-        </div>
-        <div className="space-y-4 text-sm text-cream/80">
-          <h3 className="font-serif text-lg text-cream">Visite-nos</h3>
-          <p className="flex items-start gap-3"><MapPin className="mt-0.5 size-4 shrink-0 text-gold" />Pinhais - PR</p>
-          <p className="flex items-start gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-gold" />Telefone em breve</p>
-        </div>
-        <div className="space-y-4 text-sm text-cream/80">
-          <h3 className="font-serif text-lg text-cream">Horários</h3>
-          <p className="flex items-start gap-3"><Clock className="mt-0.5 size-4 shrink-0 text-gold" />Horários em breve</p>
-        </div>
-      </div>
-      <div className="border-t border-cream/10 py-6 text-center text-xs text-cream/50">
-        © {new Date().getFullYear()} Mineirinho Restaurante. Todos os direitos reservados.
-      </div>
-    </footer>
-  );
-}
+import {MapPin,Phone} from "lucide-react";
+const maps="https://maps.app.goo.gl/WkcLq6nUZJxRuLAz9";
+export function SiteFooter(){return <footer className="site-footer"><div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 md:grid-cols-3 md:px-8"><div><p className="brand-name">Mineirinho</p><p className="brand-subtitle">Restaurante & Happy Hour</p><p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">Gastronomia, descontração e hospitalidade em Pinhais.</p></div><div><h3 className="footer-heading">Visite-nos</h3><a href={maps} target="_blank" rel="noreferrer" className="footer-contact"><MapPin className="size-4 shrink-0 text-gold"/>Rua Dezenove de Novembro, 110 - Centro, Pinhais - PR, CEP 83323-260</a></div><div><h3 className="footer-heading">Fale com a casa</h3><a href="tel:+554136683100" className="footer-contact"><Phone className="size-4 shrink-0 text-gold"/>(41) 3668-3100</a><a href={maps} target="_blank" rel="noreferrer" className="footer-map-link">Ver localização ↗</a></div></div><div className="footer-legal">© {new Date().getFullYear()} Mineirinho Restaurante. Todos os direitos reservados.</div></footer>}
